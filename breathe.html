@@ -42,8 +42,17 @@
     <!-- Interview states: text left, two images stacked on the right -->
     <section class="section panel">
       <h2>Keep Your Composure</h2>
-      <div class="split">
-        <p class="split__text">The interviewer, Mr. Vale, asks a series of questions while the game monitors your stress in real time. As long as your vitals stay steady, the office stays bright and ordinary. When your heart rate spikes or your hands start shaking, the room decays, Mr. Vale's face turns monstrous, and you're forced to restart the question. Our use of Presage's camera-based vital sensing to drive this mechanic won the Best Use of Presage award.</p>
+      <div class="split split--top">
+        <div class="split__text">
+          <p>The interviewer, Mr. Vale, asks a series of questions while the game monitors your stress in real time. As long as you stay calm, the office stays bright and ordinary. When your heart rate spikes or your hands start shaking, the room decays, Mr. Vale's face turns monstrous, and you're forced to restart the question. Our use of Presage's camera-based vital sensing to drive this mechanic won the Best Use of Presage award.</p>
+          <h3 class="subhead">How it reads your stress</h3>
+          <ul class="point-list">
+            <li><strong>Face and heart rate:</strong> Presage's SmartSpectra uses the webcam to measure your heart rate and spot visible signs of stress on your face.</li>
+            <li><strong>Voice:</strong> ElevenLabs vocal stress analysis listens to how you answer.</li>
+            <li><strong>Hands:</strong> the IMUs in the gloves track how fidgety and shaky you are.</li>
+            <li><strong>The interviewer's brain:</strong> Gemini weighs all of these inputs to decide what Mr. Vale says next and how he reacts to you.</li>
+          </ul>
+        </div>
         <div class="split__media split__media--wide image-stack">
           <figure>
             <a class="zoom" href="media/breathe/interview-normal.jpg" target="_blank">
@@ -67,7 +76,7 @@
       <a class="zoom" href="media/breathe/controller.jpeg" target="_blank">
         <img class="framed framed--narrow" src="media/breathe/controller.jpeg" alt="Breathe.exe sensor glove controllers">
       </a>
-      <p>The controllers are a pair of gloves fitted with sensors and a small breadboard circuit on the back of each hand. They stream hand movement to the game, so a shaky or tense grip feeds into the player's stress level alongside the webcam pulse reading and the microphone.</p>
+      <p>The controllers are a pair of gloves, each fitted with an <span class="part">ESP32-C3</span> that sends its readings to a receiver <span class="part">ESP32</span> over ESP-NOW with about 10&nbsp;ms of latency. They feed the game motion from a 6-axis IMU on each glove plus joystick inputs, giving players a different way to control the game. That makes it feel more immersive and adds another layer of stress, since shaky hands show up in the game.</p>
     </section>
 
     <!-- Demo video -->
