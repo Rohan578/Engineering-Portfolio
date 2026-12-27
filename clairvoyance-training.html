@@ -37,19 +37,27 @@
     <!-- Training the model -->
     <section class="section panel" id="training">
       <h2>Teaching It the Room</h2>
-      <p class="lead">Every room bends Wi-Fi differently, so the system learns each space.</p>
-      <div class="split split--top">
-        <a class="split__media split__media--wide zoom" href="media/clairvoyance/collect-running.png" target="_blank">
-          <img class="framed" src="media/clairvoyance/collect-running.png" alt="Guided data collection page telling volunteers which taped square to stand in">
-        </a>
-        <ul class="point-list split__text">
-          <li><strong>Grid:</strong> we taped a 3 × 3 grid on the floor.</li>
-          <li><strong>Guided sessions:</strong> a page told volunteers out loud which square to stand or walk in, and labeled the recordings automatically.</li>
-          <li><strong>Features:</strong> every second, each link gives 30 numbers: shape change and wobble for 13 groups of subcarriers, plus its four summary numbers.</li>
-          <li><strong>Two models:</strong> scikit-learn random forests (300 trees each), one predicting which squares are occupied and one predicting the head count (0–3).</li>
-          <li><strong>Count first, then place:</strong> the system picks the most likely head count, then the most likely squares. In simulation this counted people correctly 82% of the time, versus 28% when each square was judged on its own.</li>
-        </ul>
-      </div>
+      <p class="lead">Every room bends Wi-Fi differently, so the system has to learn what a person looks like in each space.</p>
+
+      <h3 class="subhead">Setting up the test space</h3>
+      <ul class="point-list">
+        <li><strong>Zones, not a grid:</strong> we divided each room into zones and placed at least one transmitter in every zone or between neighbouring zones.</li>
+        <li><strong>Receiver in the center:</strong> the CSI receiver sat in the middle of the room, so it picked up packets from every transmitter without extra interference from objects outside the test space.</li>
+      </ul>
+
+      <h3 class="subhead">Collecting training data</h3>
+      <ul class="point-list">
+        <li><strong>Taking turns:</strong> while the transmitters sent packets continuously, we took turns standing in different zones.</li>
+        <li><strong>Learning the pattern:</strong> each recording was labeled with the zone the person stood in, so the model learned how a human body disturbs the signals and what that disturbance looks like in each zone, compared with an empty room.</li>
+      </ul>
+
+      <h3 class="subhead">The model</h3>
+      <ul class="point-list">
+        <li><strong>Features:</strong> every second, each link gives 30 numbers: shape change and wobble for 13 groups of subcarriers, plus its four summary numbers.</li>
+        <li><strong>Two models:</strong> scikit-learn random forests (300 trees each), one predicting which zones are occupied and one predicting the head count.</li>
+        <li><strong>Count first, then place:</strong> the system picks the most likely head count, then the most likely zones, which counts people far more reliably than judging each zone on its own.</li>
+      </ul>
+
       <p>In our testing with 6 transmitters, the trained system reached about <strong>65%</strong> overall accuracy. It recognized an empty room <strong>100%</strong> of the time, counted one person correctly at least <strong>76%</strong> of the time, and placed them within <strong>1–1.3&nbsp;m</strong>. Adding transmitters raises accuracy, because more radio paths cross the room.</p>
     </section>
 
