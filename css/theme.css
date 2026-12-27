@@ -109,13 +109,13 @@ body::after {
   pointer-events: none;
 }
 body::before {
-  background: url("../assets/starfield.svg?v=20261227-1429") repeat;
+  background: url("../assets/starfield.svg?v=20261227-1446") repeat;
   background-size: 360px 360px;
   opacity: 0.9;
 }
 /* Layer 2: same tile, larger and slowly drifting, for a sense of depth */
 body::after {
-  background: url("../assets/starfield.svg?v=20261227-1429") repeat;
+  background: url("../assets/starfield.svg?v=20261227-1446") repeat;
   background-size: 720px 720px;
   background-position: 180px 90px;
   opacity: 0.35;
@@ -1268,4 +1268,11 @@ main.project > .page-steps:last-child { margin: 24px 0 0; }
 @media (max-width: 700px) {
   .page-steps { justify-content: center; }
   .page-steps__dots { order: -1; width: 100%; justify-content: center; }
+}
+
+/* Contributors: 3 names on top, 2 centered below (inverted pyramid) */
+.contributor-list { justify-content: center; max-width: 640px; margin-left: auto; margin-right: auto; }
+.contributor-list li { flex: 0 0 calc((100% - 20px) / 3); text-align: center; }
+@media (max-width: 700px) {
+  .contributor-list li { flex-basis: calc((100% - 10px) / 2); }
 }
