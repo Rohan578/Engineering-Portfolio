@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choosing the Right ESP32 | Clairvoyance | Rohan Shrivastava</title>
+  <link rel="stylesheet" href="css/theme.css?v=20261227-1429">
+</head>
+<body>
+
+  <!-- ===================================================================
+       BANNER
+       The hero standing guard (assets/project-scene.svg, drawn by
+       tools/generate_art.py) with this page's title in the sky above him.
+       =================================================================== -->
+  <header class="page-hero">
+    <img class="page-hero__scene" src="assets/project-scene.svg?v=20261227-1429"
+         alt="Pixel art of the armored hero standing in a meadow at night, hands resting on his sword">
+    <nav class="page-hero__nav">
+      <a class="back-link" href="clairvoyance.html">← Back to Clairvoyance</a>
+    </nav>
+    <div class="page-hero__title">
+      <h1 class="project__title">Clairvoyance</h1>
+      <p class="project__subtitle">A Deeper Look · Part 1 of 4: Choosing the Right ESP32</p>
+    </div>
+  </header>
+
+
+  <main class="project">
+
+    <nav class="page-steps panel" aria-label="A Deeper Look pages">
+      <a class="page-steps__btn" href="clairvoyance.html">← Overview</a>
+      <div class="page-steps__dots"><a class="page-steps__dot is-current" href="clairvoyance-boards.html" aria-current="page" title="Choosing the Right ESP32">1</a><a class="page-steps__dot" href="clairvoyance-how-it-works.html" title="How It Works">2</a><a class="page-steps__dot" href="clairvoyance-training.html" title="Teaching It the Room">3</a><a class="page-steps__dot" href="clairvoyance-more.html" title="Additional Information">4</a></div>
+      <a class="page-steps__btn page-steps__btn--next" href="clairvoyance-how-it-works.html">Next page: How It Works →</a>
+    </nav>
+
+    <!-- Board and antenna choice (my part of the project) -->
+    <section class="section panel" id="choosing">
+      <h2>Choosing the Right ESP32</h2>
+      <p class="lead">My part of the project was the <span class="part">ESP32</span> side: picking the boards and antennas, getting the transmitters talking over ESP-NOW, and making sure CSI sensing worked on the receiver before the data reached the Pi. These recommendations come from our own testing and from Espressif's guidance for CSI applications.</p>
+
+      <h3 class="subhead">Which board we recommend for CSI sensing</h3>
+      <ol class="rank-list">
+        <li class="rank"><span class="rank__chip"><span class="part">ESP32-C5</span></span><span class="rank__note">Best. Wi-Fi 6 on both 2.4&nbsp;GHz and 5&nbsp;GHz, so it can sense on the quieter 5&nbsp;GHz band.</span></li>
+        <li class="rank"><span class="rank__chip"><span class="part">ESP32-C6</span></span><span class="rank__note">Best 2.4&nbsp;GHz choice. Wi-Fi 6, but 2.4&nbsp;GHz only.</span></li>
+        <li class="rank"><span class="rank__chip"><span class="part">ESP32-S3</span> ≈ <span class="part">ESP32-C3</span></span><span class="rank__note">About equal on CSI. We used an S3 receiver because the <span class="part">XIAO ESP32-S3</span> has an antenna connector for a dipole.</span></li>
+        <li class="rank"><span class="rank__chip"><span class="part">ESP32</span></span><span class="rank__note">Oldest and weakest at CSI, but a reliable transmitter.</span></li>
+      </ol>
+      <p class="source-note">Ranking from Espressif's <a href="https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/solution-introduction/esp-csi/esp-csi-solution.html" target="_blank" rel="noopener">ESP-CSI solution guide</a>: <span class="part">ESP32-C5</span> &gt; <span class="part">ESP32-C6</span> &gt; <span class="part">ESP32-C3</span> ≈ <span class="part">ESP32-S3</span> &gt; <span class="part">ESP32</span>.</p>
+
+      <h3 class="subhead">Transmitters vs. receivers</h3>
+      <div class="spec-grid">
+        <div class="spec">
+          <span class="spec__label">Transmitters</span>
+          <p>Only broadcast small ESP-NOW packets, so almost any <span class="part">ESP32</span> works. What matters most is a stable connection and a decent antenna, so every packet arrives on time.</p>
+        </div>
+        <div class="spec">
+          <span class="spec__label">Receivers</span>
+          <p>Do the actual CSI sensing on every packet, so this is where the board ranking above matters. Use the best chip you can, with a dipole antenna.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Antenna types</h3>
+      <div class="spec-grid spec-grid--3">
+        <div class="spec">
+          <span class="spec__label">PCB / ceramic</span>
+          <p>Built into the board. Small and cheap, but the weakest of the three, and easily detuned by nearby wires, metal, or hands.</p>
+        </div>
+        <div class="spec">
+          <span class="spec__label">Wire</span>
+          <p>A roughly 31&nbsp;mm wire soldered to the antenna feed. Cheap and a big step up from a tiny onboard antenna. Good for transmitters.</p>
+        </div>
+        <div class="spec">
+          <span class="spec__label">Dipole</span>
+          <p>An external rod antenna on an antenna connector. Highest gain, even coverage all around, and least affected by interference. Best for CSI receivers.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer disclaimer--danger">
+        <span class="disclaimer__label pixel">⚠ Avoid <span class="part">ESP32-C3</span> and <span class="part">ESP32-C6 SuperMini</span> boards</span>
+        <p>These tiny boards squeeze a small ceramic antenna in right next to the crystal, the pin headers, and the power circuitry, with almost no clear space around it. In practice that means:</p>
+        <ul class="point-list">
+          <li><strong>Weak, unreliable Wi-Fi:</strong> they drop the connection or fail to connect, especially at full transmit power.</li>
+          <li><strong>Interference:</strong> nearby wires, headers, and power traces detune the antenna.</li>
+          <li><strong>Unstable power:</strong> the small regulator struggles with Wi-Fi's current spikes, which can cause disconnects and resets.</li>
+        </ul>
+        <p>For CSI, where every lost packet hurts accuracy, use a board with a better antenna or an antenna connector instead.</p>
+      </div>
+    </section>
+
+    <nav class="page-steps panel" aria-label="A Deeper Look pages">
+      <a class="page-steps__btn" href="clairvoyance.html">← Overview</a>
+      <div class="page-steps__dots"><a class="page-steps__dot is-current" href="clairvoyance-boards.html" aria-current="page" title="Choosing the Right ESP32">1</a><a class="page-steps__dot" href="clairvoyance-how-it-works.html" title="How It Works">2</a><a class="page-steps__dot" href="clairvoyance-training.html" title="Teaching It the Room">3</a><a class="page-steps__dot" href="clairvoyance-more.html" title="Additional Information">4</a></div>
+      <a class="page-steps__btn page-steps__btn--next" href="clairvoyance-how-it-works.html">Next page: How It Works →</a>
+    </nav>
+
+  </main>
+
+
+  <!-- ===================================================================
+       CONTACT (same block as on the homepage)
+       Full-width scene: the same hero, now seen from behind, looking out
+       at the ocean and the night sky (assets/contact-scene.svg).
+       The email button opens a Gmail draft addressed to me; "Copy" copies
+       the address (handled in js/main.js).
+       =================================================================== -->
+  <footer class="contact" id="contact">
+    <img class="contact__scene" src="assets/contact-scene.svg?v=20261227-1429"
+         alt="Pixel art of the armored hero seen from behind, sitting on the cliff and looking out at the ocean, the moon, and the stars">
+
+    <div class="contact__card panel">
+      <h2 class="contact__title">Get in Touch</h2>
+      <p class="contact__text">Have a question or an opportunity? I’d love to hear from you.</p>
+
+      <div class="contact__buttons">
+        <a class="button button--solid"
+           href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=srohanshri@gmail.com"
+           target="_blank" rel="noopener">✉ Email Me</a>
+        <a class="button" href="https://linkedin.com/in/rohan-shrivastava456" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="contact__email">
+        <span class="contact__address">srohanshri@gmail.com</span>
+        <button class="contact__copy" type="button" data-copy="srohanshri@gmail.com">Copy Email</button>
+      </div>
+      <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261227-1429"></script>
+</body>
+</html>

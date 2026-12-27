@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Additional Information | Clairvoyance | Rohan Shrivastava</title>
+  <link rel="stylesheet" href="css/theme.css?v=20261227-1429">
+</head>
+<body>
+
+  <!-- ===================================================================
+       BANNER
+       The hero standing guard (assets/project-scene.svg, drawn by
+       tools/generate_art.py) with this page's title in the sky above him.
+       =================================================================== -->
+  <header class="page-hero">
+    <img class="page-hero__scene" src="assets/project-scene.svg?v=20261227-1429"
+         alt="Pixel art of the armored hero standing in a meadow at night, hands resting on his sword">
+    <nav class="page-hero__nav">
+      <a class="back-link" href="clairvoyance.html">← Back to Clairvoyance</a>
+    </nav>
+    <div class="page-hero__title">
+      <h1 class="project__title">Clairvoyance</h1>
+      <p class="project__subtitle">A Deeper Look · Part 4 of 4: Additional Information</p>
+    </div>
+  </header>
+
+
+  <main class="project">
+
+    <nav class="page-steps panel" aria-label="A Deeper Look pages">
+      <a class="page-steps__btn" href="clairvoyance-training.html">← Teaching It the Room</a>
+      <div class="page-steps__dots"><a class="page-steps__dot" href="clairvoyance-boards.html" title="Choosing the Right ESP32">1</a><a class="page-steps__dot" href="clairvoyance-how-it-works.html" title="How It Works">2</a><a class="page-steps__dot" href="clairvoyance-training.html" title="Teaching It the Room">3</a><a class="page-steps__dot is-current" href="clairvoyance-more.html" aria-current="page" title="Additional Information">4</a></div>
+      <a class="page-steps__btn page-steps__btn--next" href="clairvoyance.html#future">Back to the overview →</a>
+    </nav>
+
+    <!-- Additional information: scaling, 5 GHz, disclaimer -->
+    <section class="section panel" id="more">
+      <h2>Additional Information</h2>
+      <div class="split split--reverse split--top">
+        <div class="split__media">
+          <figure class="board">
+            <img src="media/clairvoyance/board-esp32-c5-devkitc.webp" alt="3D view of the ESP32-C5-DevKitC-1" loading="lazy">
+            <figcaption><span class="part">ESP32-C5-DevKitC-1</span>, for 5&nbsp;GHz sensing</figcaption>
+          </figure>
+        </div>
+        <ul class="point-list split__text">
+          <li><strong>Up to 10 transmitters:</strong> our demo used 6 (about 65% overall accuracy), but the system supports up to 10. The more transmitters, the more paths cross the room and the higher the accuracy.</li>
+          <li><strong>5&nbsp;GHz support:</strong> the system also works on the 5&nbsp;GHz band, with transmitters sending packets on 5&nbsp;GHz and a 5&nbsp;GHz-capable receiver, such as <span class="part">ESP32-C5</span> boards. 5&nbsp;GHz is far less crowded, so it picks up much less interference.</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <span class="disclaimer__label pixel">⚠ Disclaimer</span>
+        <p>The map works with varying levels of success depending on the <strong><span class="part">ESP32</span> board</strong>, <strong>Wi-Fi interference</strong> on the channel, and the <strong>number of transmitters</strong>.</p>
+        <ul class="point-list">
+          <li><strong>Best results:</strong> 5&nbsp;GHz transmitters and receivers using <span class="part">ESP32-C5</span> boards.</li>
+          <li><strong>If you need 2.4&nbsp;GHz:</strong> use <span class="part">ESP32-C6</span> transmitters (or transmitters with dipole or wire antennas) and an <span class="part">ESP32-C6</span> receiver with a dipole or wire antenna.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="page-steps panel" aria-label="A Deeper Look pages">
+      <a class="page-steps__btn" href="clairvoyance-training.html">← Teaching It the Room</a>
+      <div class="page-steps__dots"><a class="page-steps__dot" href="clairvoyance-boards.html" title="Choosing the Right ESP32">1</a><a class="page-steps__dot" href="clairvoyance-how-it-works.html" title="How It Works">2</a><a class="page-steps__dot" href="clairvoyance-training.html" title="Teaching It the Room">3</a><a class="page-steps__dot is-current" href="clairvoyance-more.html" aria-current="page" title="Additional Information">4</a></div>
+      <a class="page-steps__btn page-steps__btn--next" href="clairvoyance.html#future">Back to the overview →</a>
+    </nav>
+
+  </main>
+
+
+  <!-- ===================================================================
+       CONTACT (same block as on the homepage)
+       Full-width scene: the same hero, now seen from behind, looking out
+       at the ocean and the night sky (assets/contact-scene.svg).
+       The email button opens a Gmail draft addressed to me; "Copy" copies
+       the address (handled in js/main.js).
+       =================================================================== -->
+  <footer class="contact" id="contact">
+    <img class="contact__scene" src="assets/contact-scene.svg?v=20261227-1429"
+         alt="Pixel art of the armored hero seen from behind, sitting on the cliff and looking out at the ocean, the moon, and the stars">
+
+    <div class="contact__card panel">
+      <h2 class="contact__title">Get in Touch</h2>
+      <p class="contact__text">Have a question or an opportunity? I’d love to hear from you.</p>
+
+      <div class="contact__buttons">
+        <a class="button button--solid"
+           href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=srohanshri@gmail.com"
+           target="_blank" rel="noopener">✉ Email Me</a>
+        <a class="button" href="https://linkedin.com/in/rohan-shrivastava456" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="contact__email">
+        <span class="contact__address">srohanshri@gmail.com</span>
+        <button class="contact__copy" type="button" data-copy="srohanshri@gmail.com">Copy Email</button>
+      </div>
+      <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261227-1429"></script>
+</body>
+</html>

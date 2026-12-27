@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works | Clairvoyance | Rohan Shrivastava</title>
+  <link rel="stylesheet" href="css/theme.css?v=20261227-1429">
+</head>
+<body>
+
+  <!-- ===================================================================
+       BANNER
+       The hero standing guard (assets/project-scene.svg, drawn by
+       tools/generate_art.py) with this page's title in the sky above him.
+       =================================================================== -->
+  <header class="page-hero">
+    <img class="page-hero__scene" src="assets/project-scene.svg?v=20261227-1429"
+         alt="Pixel art of the armored hero standing in a meadow at night, hands resting on his sword">
+    <nav class="page-hero__nav">
+      <a class="back-link" href="clairvoyance.html">← Back to Clairvoyance</a>
+    </nav>
+    <div class="page-hero__title">
+      <h1 class="project__title">Clairvoyance</h1>
+      <p class="project__subtitle">A Deeper Look · Part 2 of 4: How It Works</p>
+    </div>
+  </header>
+
+
+  <main class="project">
+
+    <nav class="page-steps panel" aria-label="A Deeper Look pages">
+      <a class="page-steps__btn" href="clairvoyance-boards.html">← Choosing the Right ESP32</a>
+      <div class="page-steps__dots"><a class="page-steps__dot" href="clairvoyance-boards.html" title="Choosing the Right ESP32">1</a><a class="page-steps__dot is-current" href="clairvoyance-how-it-works.html" aria-current="page" title="How It Works">2</a><a class="page-steps__dot" href="clairvoyance-training.html" title="Teaching It the Room">3</a><a class="page-steps__dot" href="clairvoyance-more.html" title="Additional Information">4</a></div>
+      <a class="page-steps__btn page-steps__btn--next" href="clairvoyance-training.html">Next page: Teaching It the Room →</a>
+    </nav>
+
+    <!-- How it works, in depth: pipeline, what CSI is, each processing step, dashboard -->
+    <section class="section panel" id="how-it-works">
+      <h2>How It Works</h2>
+      <ol class="step-grid">
+        <li class="step-card">
+          <span class="step-card__title">Transmit</span>
+          <span class="step-card__text">Boards around the walls broadcast a tiny ESP-NOW packet 50 times a second.</span>
+        </li>
+        <li class="step-card">
+          <span class="step-card__title">Measure</span>
+          <span class="step-card__text">The receiver measures each packet's CSI, how strongly each of 52 frequencies arrived, and streams it to the server.</span>
+        </li>
+        <li class="step-card">
+          <span class="step-card__title">Compare</span>
+          <span class="step-card__text">The server compares every path with the empty room and filters out interference that hits all paths at once.</span>
+        </li>
+        <li class="step-card">
+          <span class="step-card__title">Locate</span>
+          <span class="step-card__text">It finds the floor spot that best explains which paths changed, or lets the trained AI model pick the zone and head count.</span>
+        </li>
+        <li class="step-card">
+          <span class="step-card__title">Show</span>
+          <span class="step-card__text">The 3D view draws the room, the glowing radio paths, and each person, four times a second.</span>
+        </li>
+      </ol>
+
+      <h3 class="subhead">What CSI actually is</h3>
+      <ul class="point-list">
+        <li><strong>Many frequencies at once:</strong> a Wi-Fi packet is sent on 52 data <em>subcarriers</em>, narrow frequencies side by side.</li>
+        <li><strong>Measured on every packet:</strong> the receiver compares a known training pattern at the start of each packet with what actually arrived. The result, how much each subcarrier was weakened and delayed, is the CSI.</li>
+        <li><strong>Radio takes many paths:</strong> signals bounce off walls, floor, furniture, and people, so each link has its own jagged CSI "shape."</li>
+        <li><strong>A body changes the paths:</strong> standing on a link blocks it (signal strength drops a few dB), standing anywhere changes the reflections (the shape changes), and moving makes the CSI wobble from packet to packet.</li>
+      </ul>
+      <p>An <span class="part">ESP32</span> has one antenna and its phase readings aren't stable, so the system uses <strong>amplitude and signal strength (RSSI)</strong> only.</p>
+
+      <h3 class="subhead">Processing the data, step by step</h3>
+      <ol class="timeline timeline--single">
+        <li><strong>Extract:</strong> pull the 52 subcarrier amplitudes out of each packet's raw CSI bytes.</li>
+        <li><strong>Remove gain changes:</strong> the radio rescales its signal automatically, which could look like someone walking in, so each packet is divided by its own average. Signal strength is tracked separately.</li>
+        <li><strong>Summarize:</strong> every 250&nbsp;ms, each link's last second becomes four numbers: <em>motion</em> (wobble), <em>deviation</em> (shape change vs. the empty room, which catches people standing still), change in signal strength, and signal-strength wobble.</li>
+        <li><strong>Calibrate:</strong> about 20 seconds of the empty room gives every link a baseline and a normal noise level.</li>
+        <li><strong>Score:</strong> each link gets a 0–1 disturbance score. Links that are already unusually weak (reflections cancelling the direct signal) count for less, because they jump whenever anyone moves anywhere.</li>
+        <li><strong>Filter interference:</strong> other Wi-Fi traffic disturbs <em>every</em> link at once, while a person disturbs only the links near them, so room-wide disturbances are subtracted.</li>
+        <li><strong>Locate:</strong> the floor is split into a 10&nbsp;cm grid, and the disturbance pattern is matched against the pattern a person would cause at each spot. The best match becomes the glowing spot on the floor, and a tracker smooths each person's movement.</li>
+      </ol>
+
+      <h3 class="subhead">Reading the CSI sensing dashboard</h3>
+      <figure>
+        <a class="zoom" href="media/clairvoyance/link-dashboard.png" target="_blank">
+          <img class="framed" src="media/clairvoyance/link-dashboard.png" alt="CSI sensing dashboard with signal strength, motion score, and CSI amplitude per subcarrier for each transmitter">
+        </a>
+        <figcaption>Each transmitter's link, live: signal strength, motion score, and CSI amplitude across the 52 subcarriers</figcaption>
+      </figure>
+      <ul class="point-list">
+        <li><strong>Signal strength (RSSI):</strong> drops when someone stands on that link's direct line.</li>
+        <li><strong>Motion score:</strong> rises when someone moves near the link.</li>
+        <li><strong>CSI amplitude chart:</strong> the link's "shape" across the subcarriers; it changes when people add or block reflections.</li>
+      </ul>
+    </section>
+
+    <nav class="page-steps panel" aria-label="A Deeper Look pages">
+      <a class="page-steps__btn" href="clairvoyance-boards.html">← Choosing the Right ESP32</a>
+      <div class="page-steps__dots"><a class="page-steps__dot" href="clairvoyance-boards.html" title="Choosing the Right ESP32">1</a><a class="page-steps__dot is-current" href="clairvoyance-how-it-works.html" aria-current="page" title="How It Works">2</a><a class="page-steps__dot" href="clairvoyance-training.html" title="Teaching It the Room">3</a><a class="page-steps__dot" href="clairvoyance-more.html" title="Additional Information">4</a></div>
+      <a class="page-steps__btn page-steps__btn--next" href="clairvoyance-training.html">Next page: Teaching It the Room →</a>
+    </nav>
+
+  </main>
+
+
+  <!-- ===================================================================
+       CONTACT (same block as on the homepage)
+       Full-width scene: the same hero, now seen from behind, looking out
+       at the ocean and the night sky (assets/contact-scene.svg).
+       The email button opens a Gmail draft addressed to me; "Copy" copies
+       the address (handled in js/main.js).
+       =================================================================== -->
+  <footer class="contact" id="contact">
+    <img class="contact__scene" src="assets/contact-scene.svg?v=20261227-1429"
+         alt="Pixel art of the armored hero seen from behind, sitting on the cliff and looking out at the ocean, the moon, and the stars">
+
+    <div class="contact__card panel">
+      <h2 class="contact__title">Get in Touch</h2>
+      <p class="contact__text">Have a question or an opportunity? I’d love to hear from you.</p>
+
+      <div class="contact__buttons">
+        <a class="button button--solid"
+           href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=srohanshri@gmail.com"
+           target="_blank" rel="noopener">✉ Email Me</a>
+        <a class="button" href="https://linkedin.com/in/rohan-shrivastava456" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="contact__email">
+        <span class="contact__address">srohanshri@gmail.com</span>
+        <button class="contact__copy" type="button" data-copy="srohanshri@gmail.com">Copy Email</button>
+      </div>
+      <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261227-1429"></script>
+</body>
+</html>
